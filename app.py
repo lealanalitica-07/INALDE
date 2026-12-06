@@ -23,33 +23,34 @@ pct = lambda v: f"{v / AREA_SABANA * 100:.0f} %"
 
 st.markdown(f"""
 <style>
+/* Todo el diseño escala con el ancho del marco: 87.5rem = 1400px */
+html {{ font-size:min(16px, calc(100vw / 87.5)) !important; }}
 .stApp {{ background:#e9e9e9; }}
 header[data-testid="stHeader"] {{ display:none; }}
-.block-container {{ padding-top:1rem; max-width:1500px; }}
-.pills-top {{ margin-bottom:22px; }}
-.pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:14px; padding:6px 22px;
-        margin-right:18px; box-shadow:0 2px 4px rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
-.pill .t {{ display:block; font-size:12px; font-weight:700; color:#555; margin:0 0 2px 0; }}
-.pill b {{ font-size:26px; }} .pill span {{ font-size:14px; font-weight:700; margin:0 24px 0 4px; }}
-.pill i {{ font-style:normal; font-size:24px; color:#b0303f; }}
-.panel {{ position:relative; height:760px; background-size:cover; background-position:center;
+.block-container {{ padding:1rem 1rem 0 1rem; max-width:87.5rem; width:100%; }}
+.pills-top {{ margin-bottom:1.375rem; }}
+.pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
+        margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
+.pill .t {{ display:block; font-size:0.75rem; font-weight:700; color:#555; margin:0 0 0.125rem 0; }}
+.pill b {{ font-size:1.625rem; }} .pill span {{ font-size:0.875rem; font-weight:700; margin:0 1.5rem 0 0.25rem; }}
+.pill i {{ font-style:normal; font-size:1.5rem; color:#b0303f; }}
+.panel {{ position:relative; height:47.5rem; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
-.ptitle {{ position:absolute; top:6px; left:0; right:0; padding:22px 10px; text-align:center;
-          background:rgba(255,255,255,.62); color:{NAVY}; font-weight:800; font-size:19px; }}
+.ptitle {{ position:absolute; top:0.375rem; left:0; right:0; padding:1.375rem 0.625rem; text-align:center;
+          background:rgba(255,255,255,.62); color:{NAVY}; font-weight:800; font-size:1.1875rem; }}
 .info {{ position:absolute; left:0; bottom:0; top:41%; width:56%; background:rgba(255,255,255,.72);
-        padding:10px 12px 12px; box-sizing:border-box; display:flex; flex-direction:column; }}
-.row {{ margin-bottom:5px; }}
-.lbl {{ font-size:14px; color:#222; line-height:1.05; margin:0; }}
-.val {{ font-size:26px; font-weight:700; line-height:1.1; }} .val small {{ font-size:13px; font-weight:700; color:#111; margin:0 14px 0 6px; }}
-.pc {{ font-size:22px; font-weight:600; }}
-.ed {{ display:flex; gap:26px; margin-top:8px; }}
-.ed .val {{ color:#000; font-size:21px; }}
-.thumb {{ flex:1 1 auto; min-height:90px; margin-top:10px; background-size:cover; background-position:center; border:2px solid #fff; }}
+        padding:0.625rem 0.75rem 0.75rem; box-sizing:border-box; display:flex; flex-direction:column; }}
+.row {{ margin-bottom:0.3125rem; }}
+.lbl {{ font-size:0.875rem; color:#222; line-height:1.05; margin:0; }}
+.val {{ font-size:1.625rem; font-weight:700; line-height:1.1; }} .val small {{ font-size:0.8125rem; font-weight:700; color:#111; margin:0 0.875rem 0 0.375rem; }}
+.pc {{ font-size:1.375rem; font-weight:600; }}
+.ed {{ display:flex; gap:1.625rem; margin-top:0.5rem; }}
+.ed .val {{ color:#000; font-size:1.3125rem; }}
+.thumb {{ flex:1 1 auto; min-height:5.625rem; margin-top:0.625rem; background-size:cover; background-position:center; border:0.125rem solid #fff; }}
 div[data-testid="stPills"], div[data-testid="stButtonGroup"], div[data-testid="stPills"] > div {{
     display:flex; justify-content:center; width:100%; }}
 div[data-testid="stPills"] button {{ border-radius:0; }}
 /* Mantener siempre la vista de escritorio (3 paneles lado a lado), también dentro de Canva */
-.block-container {{ min-width:1100px; }}
 div[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
 div[data-testid="stColumn"] {{ min-width:0 !important; flex:1 1 0 !important; width:auto !important; }}
 </style>
