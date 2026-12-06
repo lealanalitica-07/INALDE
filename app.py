@@ -48,6 +48,10 @@ header[data-testid="stHeader"] {{ display:none; }}
 div[data-testid="stPills"], div[data-testid="stButtonGroup"], div[data-testid="stPills"] > div {{
     display:flex; justify-content:center; width:100%; }}
 div[data-testid="stPills"] button {{ border-radius:0; }}
+/* Mantener siempre la vista de escritorio (3 paneles lado a lado), también dentro de Canva */
+.block-container {{ min-width:1100px; }}
+div[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
+div[data-testid="stColumn"] {{ min-width:0 !important; flex:1 1 0 !important; width:auto !important; }}
 </style>
 <div class="pills-top">
  <span class="pill"><span class="t">Área total predios U. Sabana</span><b>{fmt(AREA_SABANA)}</b><span>m2</span><i>100 %</i></span>
