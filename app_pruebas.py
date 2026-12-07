@@ -31,11 +31,15 @@ CSS = f"""
 html {{ font-size:min(16px, calc(100vw / 87.5)) !important; }}
 .stApp {{ background:#e9e9e9; }}
 header[data-testid="stHeader"] {{ display:none; }}
-.block-container {{ padding:1rem 1rem 0 1rem; max-width:87.5rem; width:100%; }}
+.block-container {{ padding:0.75rem 1rem 0.25rem 1rem; max-width:87.5rem; width:100%; }}
+.stApp,
+section[data-testid="stMain"],
+.main .block-container {{ min-height:auto !important; height:auto !important; }}
+div[data-testid="stVerticalBlock"] {{ gap:0.35rem !important; }}
 /* Fila superior: título | filtro de escenarios (espacio libre) | tarjetas */
 .st-key-hdr div[data-testid="stColumn"]:nth-child(1), .st-key-hdr div[data-testid="stColumn"]:nth-child(3) {{ flex:0 0 auto !important; }}
 .st-key-hdr div[data-testid="stColumn"]:nth-child(2) {{ flex:1 1 0 !important; }}
-.resumen {{ display:grid; grid-template-columns:11rem repeat(3, 1fr); margin:2rem 0 0.9rem 0; font-family:Segoe UI,Arial,sans-serif; }}
+.resumen {{ display:grid; grid-template-columns:11rem repeat(3, 1fr); margin:1rem 0 0.5rem 0; font-family:Segoe UI,Arial,sans-serif; }}
 .gh {{ color:#fff; font-weight:400; font-size:0.8rem; text-align:center; line-height:1.1; padding:0.5rem 0.5rem; margin:0 0.3rem;
       border-radius:0.75rem 0.75rem 0 0; display:flex; align-items:center; justify-content:center; box-shadow:0 -0.1rem 0.3rem rgba(0,0,0,.12); }}
 .gl {{ background:#2f4b5e; color:#fff; font-weight:700; font-size:0.78rem; padding:0.4rem 0.8rem; margin:0.3rem 0.6rem 0.3rem 0;
@@ -56,7 +60,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .pill i {{ font-style:normal; font-size:1.5rem; color:#b0303f; }}
 .panel {{ position:relative; width:100%; aspect-ratio:1 / 1; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
-.ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.1rem; background:transparent; border-radius:0.5rem;
+.ptitle {{ text-align:center; padding:0.4rem 0.5rem; margin-bottom:0.15rem; background:transparent; border-radius:0.5rem;
           box-shadow:none; font-family:Segoe UI,Arial,sans-serif;
           color:{NAVY}; font-weight:400; font-size:1.1875rem; }}
 .info {{ position:absolute; left:0; bottom:0; top:36%; width:62%; background:rgba(255,255,255,.72);
@@ -92,7 +96,7 @@ div[data-testid="stButtonGroup"] button[aria-pressed="true"] {{ color:#ffffff !i
 details.zoom > summary {{ list-style:none; cursor:zoom-in; display:block; width:100%; height:100%; outline:none; }}
 details.zoom > summary::-webkit-details-marker {{ display:none; }}
 details.zp {{ width:100%; aspect-ratio:1 / 1; }}
-details.zt {{ width:100%; height:9rem; margin-top:0.5rem; }}
+details.zt {{ width:100%; height:7rem; margin-top:0.35rem; }}
 details.zoom[open] > summary {{ position:fixed; inset:0; width:100vw; height:100vh; z-index:2147483000; background:rgba(0,0,0,.85);
     display:flex; align-items:center; justify-content:center; cursor:zoom-out; }}
 details.zoom[open] .panel, details.zoom[open] .thumb {{ width:90vw; height:90vh; aspect-ratio:auto; background-size:contain; background-repeat:no-repeat;
@@ -119,8 +123,8 @@ if "orden" not in st.session_state:
 
 def _al_cambiar():
     """Mantiene siempre 3 seleccionados.
-    - Al marcar un 4.º escenario, sale el que se eligió primero.
-    - Al desmarcar uno (quedarían 2), se restaura: para cambiar basta con marcar otro."""
+- Al marcar un 4.º escenario, sale el que se eligió primero.
+- Al desmarcar uno (quedarían 2), se restaura: para cambiar basta con marcar otro."""
     previo = st.session_state["orden"]
     nuevo = list(st.session_state["filtro"])
     orden = [e for e in previo if e in nuevo] + [e for e in nuevo if e not in previo]
