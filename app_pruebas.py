@@ -49,12 +49,12 @@ def semaforo(valor, valores, mayor_es_mejor):
     return AMARILLO
 
 
-def fila(nombre, valor_fn, texto_fn, mayor_es_mejor):
+def fila(nombre, valor_fn, texto_fn, mayor_es_mejor, ultima=False):
     vals = [valor_fn(e) for e in sel]
     html = f'<div class="gl">{nombre}</div>'
     for v, c in zip(vals, COL_COLORES):
         bg, fg, ico = semaforo(v, vals, mayor_es_mejor)
-        html += (f'<div class="gc" style="border-bottom-color:{c}">'
+        html += (f'<div class="gc{" ult" if ultima else ""}" style="border-bottom-color:{c}">'
                  f'<span class="bd" style="background:{bg};color:{fg}">{ico} {texto_fn(v)}</span></div>')
     return html
 
@@ -68,7 +68,7 @@ resumen = (
     # área urbanizable: más alto = verde, más bajo = rojo
     + fila("Área urbanizable (m²)", lambda e: k.loc[e, "Area Urbanizable"], fmt, True)
     # % del campus: al contrario, más alto = rojo, más bajo = verde
-    + fila("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False)
+    + fila("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False, ultima=True)
     + pie + '</div>'
 )
 
@@ -88,8 +88,8 @@ header[data-testid="stHeader"] {{ display:none; }}
 .gc {{ background:#fff; margin:0 0.3rem; padding:0.3rem 0.5rem; display:flex; align-items:center; justify-content:center;
       border-bottom:0.125rem solid; box-shadow:-0.15rem 0 0.3rem -0.15rem rgba(0,0,0,.2), 0.15rem 0 0.3rem -0.15rem rgba(0,0,0,.2); }}
 .bd {{ display:inline-flex; align-items:center; gap:0.35rem; padding:0.1rem 0.7rem; border-radius:0.9rem; font-weight:700; font-size:0.85rem; }}
-.gf {{ background:#fff; margin:0 0.3rem; height:0.9rem; border-radius:0 0 0.75rem 0.75rem; box-shadow:0 0.15rem 0.3rem rgba(0,0,0,.15); }}
-.gf::after {{ content:""; display:block; width:40%; height:0.3rem; margin:0.3rem auto 0; border-radius:0.2rem; background:var(--c); }}
+.gc.ult {{ border-bottom:none; }}
+.gf {{ background:#fff; margin:0 0.3rem; height:0.4rem; border-radius:0 0 0.75rem 0.75rem; box-shadow:0 0.15rem 0.3rem rgba(0,0,0,.15); }}
 .thumb {{ width:100%; height:9rem; margin-top:0.5rem; background-size:cover; background-position:center; filter:grayscale(100%); border:0.125rem solid #fff; box-sizing:border-box; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); }}
 .dash-title {{ font-family:Segoe UI,Arial,sans-serif; font-size:2rem; font-weight:800; color:{NAVY}; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
 .pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
