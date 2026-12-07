@@ -16,10 +16,13 @@ POR_DEFECTO = [1, 3, 6]
 def load():
     k = pd.read_excel(XLSX, sheet_name="Resumen_KPIs").set_index("Escenario")
     img = pd.read_excel(XLSX, sheet_name="Imagenes").set_index("Escenario")
-    return k, img
+    ev = pd.read_excel(XLSX, sheet_name="Evaluación")
+    ev = ev[ev["KIP"] != "Total"].set_index("KIP")      # criterios calificados de 1 a 5
+    ev.columns = [int(c) for c in ev.columns]
+    return k, img, ev.sum(), len(ev) * 5                 # total por escenario y puntaje máximo
 
 
-k, img = load()
+k, img, TOTAL_EVAL, MAX_PUNTOS = load()
 fmt = lambda v: f"{v:,.0f}".replace(",", ".")
 pct = lambda v: f"{v / AREA_SABANA * 100:.0f} %"
 pct1 = lambda v: f"{v * 100:.1f} %".replace(".", ",")
@@ -193,7 +196,9 @@ resumen = (
     # área urbanizable: más alto = verde, más bajo = rojo
     + fila_tabla("Área urbanizable (m²)", lambda e: k.loc[e, "Area Urbanizable"], fmt, True)
     # % del campus: al contrario, más alto = rojo, más bajo = verde
-    + fila_tabla("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False, ultima=True)
+    + fila_tabla("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False)
+    # matriz de evaluación (calificación 1-5 por criterio): más puntos = verde, menos = rojo
+    + fila_tabla(f"Evaluación (máx. {MAX_PUNTOS})", lambda e: TOTAL_EVAL[e], lambda v: f"{v:.0f}", True, ultima=True)
     + pie + '</div>'
 )
 st.markdown(resumen, unsafe_allow_html=True)
