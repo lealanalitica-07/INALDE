@@ -63,9 +63,9 @@ header[data-testid="stHeader"] {{ display:none; }}
         padding:0.625rem 0.75rem 0.75rem; box-sizing:border-box; display:flex; flex-direction:column; }}
 .row {{ margin-bottom:0.3125rem; }}
 .lbl {{ font-size:0.875rem; color:#222; line-height:1.05; margin:0; }}
-.val {{ font-size:1.625rem; font-weight:700; line-height:1.1; }} .val small {{ font-size:0.8125rem; font-weight:700; color:#111; margin:0 0.875rem 0 0.375rem; }}
+.val {{ font-size:1.3rem; font-weight:700; line-height:1.1; }} .val small {{ font-size:0.8125rem; font-weight:700; color:#111; margin:0 0.875rem 0 0.375rem; }}
 .pc {{ font-size:1.375rem; font-weight:600; }}
-.ed {{ display:flex; gap:1.625rem; margin-top:0.5rem; }}
+.ed {{ display:flex; gap:1.3rem; margin-top:0.5rem; }}
 .ed .val {{ color:#000; font-size:1.3125rem; }}
 div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
 div[data-testid="stElementContainer"]:has(div[data-testid="stPills"]) {{ display:flex !important; justify-content:center !important; width:100% !important; }}
