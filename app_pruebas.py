@@ -102,8 +102,9 @@ header[data-testid="stHeader"] {{ display:none; }}
 .pill i {{ font-style:normal; font-size:1.5rem; color:#b0303f; }}
 .panel {{ position:relative; width:100%; aspect-ratio:1 / 1; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
-.ptitle {{ position:absolute; top:0; left:0; right:0; padding:1.375rem 0.625rem; text-align:center;
-          background:rgba(255,255,255,.62); color:{NAVY}; font-weight:800; font-size:1.1875rem; }}
+.ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.6rem; background:#f4f4f4; border-radius:0.5rem;
+          box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.15); font-family:Segoe UI,Arial,sans-serif;
+          color:{NAVY}; font-weight:800; font-size:1.1875rem; }}
 .info {{ position:absolute; left:0; bottom:0; top:36%; width:62%; background:rgba(255,255,255,.72);
         padding:0.625rem 0.75rem 0.75rem; box-sizing:border-box; display:flex; flex-direction:column; }}
 .row {{ margin-bottom:0.3125rem; }}
@@ -163,8 +164,8 @@ for col, d in zip(cols, defaults):
 
         plano = img.loc[e, "Imagen Plano"]
         html = (
-            f'<div class="panel" style="background-image:url(\'{fondo}\')">'
             f'<div class="ptitle">{r["Nombre"]}</div>'
+            f'<div class="panel" style="background-image:url(\'{fondo}\')">'
             f'<div class="info">'
             + fila("Área adicional", r["Área Adicional"], NAVY)
             + fila("Área total", r["Area Total Nueva"], NAVY, pct(r["Area Total Nueva"]))
