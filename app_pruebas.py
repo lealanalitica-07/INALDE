@@ -117,12 +117,22 @@ div[data-testid="stElementContainer"]:has(div[data-testid="stPills"]) {{ display
 div[data-testid="stPills"], div[data-testid="stButtonGroup"] {{ display:flex !important; justify-content:center !important; width:auto !important; margin:0 auto !important; }}
 div[data-testid="stPills"] *, div[data-testid="stButtonGroup"] * {{ justify-content:center !important; }}
 div[data-testid="stPills"] button {{ border-radius:0; }}
-/* Selector de escenarios: sin seleccionar = blanco; seleccionado = relleno pizarra (color de los botones de indicador), sin borde rojo */
-button[data-testid="stBaseButton-pills"] {{ background:#ffffff !important; border:1px solid #cfcfcf !important; box-shadow:none !important; outline:none !important; }}
-button[data-testid="stBaseButton-pills"], button[data-testid="stBaseButton-pills"] * {{ color:#2f4b5e !important; }}
-button[data-testid="stBaseButton-pills"]:hover {{ background:#eef1f3 !important; }}
-button[data-testid="stBaseButton-pillsActive"] {{ background:#2f4b5e !important; border:1px solid #2f4b5e !important; box-shadow:none !important; outline:none !important; }}
-button[data-testid="stBaseButton-pillsActive"], button[data-testid="stBaseButton-pillsActive"] * {{ color:#ffffff !important; }}
+/* Selector de escenarios: sin seleccionar = blanco; seleccionado = relleno pizarra, sin borde rojo */
+div[data-testid="stButtonGroup"] button {{ background:#ffffff !important; border:1px solid #cfcfcf !important; box-shadow:none !important; outline:none !important; }}
+div[data-testid="stButtonGroup"] button, div[data-testid="stButtonGroup"] button * {{ color:#2f4b5e !important; }}
+div[data-testid="stButtonGroup"] button:hover {{ background:#eef1f3 !important; }}
+div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-pillsActive"],
+div[data-testid="stButtonGroup"] button[kind="pillsActive"],
+div[data-testid="stButtonGroup"] button[aria-checked="true"],
+div[data-testid="stButtonGroup"] button[aria-pressed="true"] {{ background:#2f4b5e !important; border:1px solid #2f4b5e !important; }}
+div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-pillsActive"] *,
+div[data-testid="stButtonGroup"] button[kind="pillsActive"] *,
+div[data-testid="stButtonGroup"] button[aria-checked="true"] *,
+div[data-testid="stButtonGroup"] button[aria-pressed="true"] *,
+div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-pillsActive"],
+div[data-testid="stButtonGroup"] button[kind="pillsActive"],
+div[data-testid="stButtonGroup"] button[aria-checked="true"],
+div[data-testid="stButtonGroup"] button[aria-pressed="true"] {{ color:#ffffff !important; }}
 /* Mantener siempre la vista de escritorio (3 paneles lado a lado), también dentro de Canva */
 div[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
 div[data-testid="stColumn"] {{ min-width:0 !important; flex:1 1 0 !important; width:auto !important; }}
