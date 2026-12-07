@@ -92,9 +92,7 @@ div[data-testid="stButtonGroup"] button[aria-pressed="true"] {{ color:#ffffff !i
 details.zoom > summary {{ list-style:none; cursor:zoom-in; display:block; width:100%; height:100%; outline:none; }}
 details.zoom > summary::-webkit-details-marker {{ display:none; }}
 details.zp {{ width:100%; aspect-ratio:1 / 1; }}
-/* La miniatura se estira para llenar el alto que sobra del marco (sin espacio en blanco abajo).
-   53rem = alto aprox. de todo lo que está arriba; 45px = barra 'Built with Streamlit' del modo embed. Mínimo 9rem. */
-details.zt {{ width:100%; height:max(9rem, calc(100vh - 53rem - 45px)); margin-top:0.5rem; }}
+details.zt {{ width:100%; height:9rem; margin-top:0.5rem; }}
 details.zoom[open] > summary {{ position:fixed; inset:0; width:100vw; height:100vh; z-index:2147483000; background:rgba(0,0,0,.85);
     display:flex; align-items:center; justify-content:center; cursor:zoom-out; }}
 details.zoom[open] .panel, details.zoom[open] .thumb {{ width:90vw; height:90vh; aspect-ratio:auto; background-size:contain; background-repeat:no-repeat;
