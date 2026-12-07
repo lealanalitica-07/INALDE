@@ -208,7 +208,7 @@ resumen = (
     # % del campus: al contrario, más alto = rojo, más bajo = verde
     + fila_tabla("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False)
     # matriz de evaluación (calificación 1-5 por criterio): más puntos = verde, menos = rojo
-    + fila_tabla(f"Eva Cualitativa (/{MAX_PUNTOS})", lambda e: TOTAL_EVAL[e], lambda v: f"{v:.0f}", True, ultima=True)
+    + fila_tabla(f"E. (máx {MAX_PUNTOS})", lambda e: TOTAL_EVAL[e], lambda v: f"{v:.0f}", True, ultima=True)
     + pie + '</div>'
 )
 st.markdown(resumen, unsafe_allow_html=True)
