@@ -57,6 +57,9 @@ header[data-testid="stHeader"] {{ display:none; }}
 .pill .t {{ display:block; font-size:0.75rem; font-weight:700; color:#555; margin:0 0 0.125rem 0; }}
 .pill b {{ font-size:1.625rem; }} .pill span {{ font-size:0.875rem; font-weight:700; margin:0 1.5rem 0 0.25rem; }}
 .pill i {{ font-style:normal; font-size:1.5rem; color:#b0303f; }}
+/* Tarjeta 1: números en azul marino (la tarjeta 2 conserva el vinotinto) */
+.pill.pill-azul {{ color:#10285c; }}
+.pill.pill-azul i {{ color:#3b5b9a; }}
 .panel {{ position:relative; width:100%; aspect-ratio:1 / 1; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
 .ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.1rem; background:transparent; border-radius:0.5rem;
@@ -113,7 +116,7 @@ div[data-testid="stColumn"] {{ min-width:0 !important; flex:1 1 0 !important; wi
 
 TARJETAS = (
     '<div class="pill-group">'
-    f'<span class="pill"><span class="t">Área total predios U. Sabana</span><b>{fmt(AREA_SABANA)}</b><span>m2</span><i>100 %</i></span>'
+    f'<span class="pill pill-azul"><span class="t">Área total predios U. Sabana</span><b>{fmt(AREA_SABANA)}</b><span>m2</span><i>100 %</i></span>'
     f'<span class="pill"><span class="t">Área de Campus INALDE Hoy</span><b>{fmt(AREA_INALDE)}</b><span>m2</span><i>{PCT_INALDE} %</i></span>'
     '</div>'
 )
@@ -198,7 +201,7 @@ resumen = (
     # % del campus: al contrario, más alto = rojo, más bajo = verde
     + fila_tabla("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False)
     # matriz de evaluación (calificación 1-5 por criterio): más puntos = verde, menos = rojo
-    + fila_tabla(f"Evaluación Cualitativa", lambda e: TOTAL_EVAL[e], lambda v: f"{v:.0f}", True, ultima=True)
+    + fila_tabla(f"Evaluación (máx. {MAX_PUNTOS})", lambda e: TOTAL_EVAL[e], lambda v: f"{v:.0f}", True, ultima=True)
     + pie + '</div>'
 )
 st.markdown(resumen, unsafe_allow_html=True)
