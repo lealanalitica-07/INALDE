@@ -25,24 +25,46 @@ pct = lambda v: f"{v / AREA_SABANA * 100:.0f} %"
 # ---------- Tabla resumen (cambia con los escenarios elegidos en los 3 paneles) ----------
 defaults = [1, 3, 6]
 sel = [st.session_state.get(f"p{d}") or d for d in defaults]
-urb_total = sum(k.loc[e, "Area Urbanizable"] for e in sel)
 
 
 pct1 = lambda v: f"{v * 100:.1f} %".replace(".", ",")
 
 
-def fila(nombre, fn, clase=""):
-    celdas = "".join(f"<td>{fn(e)}</td>" for e in sel)
-    return f'<tr class="{clase}"><td class="l">{nombre}</td>{celdas}</tr>'
+VERDE = ("#c6efce", "#006100")
+AMARILLO = ("#ffeb9c", "#7a5200")
+ROJO = ("#ffc7ce", "#9c0006")
+
+
+def semaforo(valor, valores, mayor_es_mejor):
+    """Verde = mejor, rojo = peor, amarillo = el del medio (o todos iguales)."""
+    mx, mn = max(valores), min(valores)
+    if mx == mn:
+        return AMARILLO
+    mejor, peor = (VERDE, ROJO) if mayor_es_mejor else (ROJO, VERDE)
+    if valor == mx:
+        return mejor
+    if valor == mn:
+        return peor
+    return AMARILLO
+
+
+def fila(nombre, valor_fn, texto_fn, mayor_es_mejor):
+    vals = [valor_fn(e) for e in sel]
+    celdas = ""
+    for e, v in zip(sel, vals):
+        bg, fg = semaforo(v, vals, mayor_es_mejor)
+        celdas += f'<td style="background:{bg};color:{fg};font-weight:700">{texto_fn(v)}</td>'
+    return f'<tr><td class="l">{nombre}</td>{celdas}</tr>'
 
 
 encabezado = "".join(f'<th>{e}. {k.loc[e, "Nombre"]}</th>' for e in sel)
 resumen = (
     '<div class="resumen"><table>'
     f'<tr><th class="l">Indicador</th>{encabezado}</tr>'
-    + fila("Área urbanizable (m²)", lambda e: fmt(k.loc[e, "Area Urbanizable"]))
-    + fila("% del campus Sabana", lambda e: pct1(k.loc[e, "Area Urbanizable"] / AREA_SABANA))
-    + fila("Ponderación entre escenarios", lambda e: pct1(k.loc[e, "Area Urbanizable"] / urb_total), "g")
+    # área urbanizable: más alto = verde, más bajo = rojo
+    + fila("Área urbanizable (m²)", lambda e: k.loc[e, "Area Urbanizable"], fmt, True)
+    # % del campus: al contrario, más alto = rojo, más bajo = verde
+    + fila("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False)
     + '</table></div>'
 )
 
