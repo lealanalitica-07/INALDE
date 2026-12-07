@@ -6,7 +6,7 @@ st.set_page_config(page_title="Escenarios INALDE", layout="wide")
 XLSX = "Modelo_Datos_Escenarios_INALDE.xlsx"
 AREA_SABANA = 1407577      # Área Campus Sabana (hoja G_Área)
 AREA_INALDE = 26800        # Área INALDE (hoja G_Área)
-PCT_INALDE = 53            # % mostrado en la tarjeta superior derecha del informe original
+PCT_INALDE = 1.9            # % mostrado en la tarjeta superior derecha del informe original
 NAVY, RED, GREEN = "#14146e", "#e0405a", "#00b050"
 
 
