@@ -31,15 +31,20 @@ urb_total = sum(k.loc[e, "Area Urbanizable"] for e in sel)
 pct1 = lambda v: f"{v * 100:.1f} %".replace(".", ",")
 
 
-def bloque(e):
-    u = k.loc[e, "Area Urbanizable"]
-    return (f'<td><div class="rn">{e}. {k.loc[e, "Nombre"]}</div><div class="rv">'
-            f'<span>Urbanizable <b>{fmt(u)} m²</b></span>'
-            f'<span>Campus <b>{pct1(u / AREA_SABANA)}</b></span>'
-            f'<span>Ponderación <b>{pct1(u / urb_total)}</b></span></div></td>')
+def fila(nombre, fn, clase=""):
+    celdas = "".join(f"<td>{fn(e)}</td>" for e in sel)
+    return f'<tr class="{clase}"><td class="l">{nombre}</td>{celdas}</tr>'
 
 
-resumen = '<div class="resumen"><table><tr>' + "".join(bloque(e) for e in sel) + '</tr></table></div>'
+encabezado = "".join(f'<th>{e}. {k.loc[e, "Nombre"]}</th>' for e in sel)
+resumen = (
+    '<div class="resumen"><table>'
+    f'<tr><th class="l">Indicador</th>{encabezado}</tr>'
+    + fila("Área urbanizable (m²)", lambda e: fmt(k.loc[e, "Area Urbanizable"]))
+    + fila("% del campus Sabana", lambda e: pct1(k.loc[e, "Area Urbanizable"] / AREA_SABANA))
+    + fila("Ponderación entre escenarios", lambda e: pct1(k.loc[e, "Area Urbanizable"] / urb_total), "g")
+    + '</table></div>'
+)
 
 st.markdown(f"""
 <style>
@@ -50,12 +55,13 @@ header[data-testid="stHeader"] {{ display:none; }}
 .block-container {{ padding:1rem 1rem 0 1rem; max-width:87.5rem; width:100%; }}
 .pills-top {{ margin-bottom:0.75rem; display:flex; align-items:center; gap:1.5rem; }}
 .resumen {{ background:#f4f4f4; border-radius:0.875rem; padding:0.4rem 0.6rem; margin:0 0 0.75rem 0; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); font-family:Segoe UI,Arial,sans-serif; }}
-.resumen table {{ width:100%; table-layout:fixed; border-collapse:collapse; }}
-.resumen td {{ text-align:center; padding:0.1rem 0.5rem; vertical-align:top; }}
-.resumen td + td {{ border-left:1px solid #d5d5d5; }}
-.rn {{ font-size:0.8rem; font-weight:800; color:{NAVY}; }}
-.rv {{ font-size:0.72rem; color:#444; display:flex; justify-content:center; gap:0.7rem; flex-wrap:wrap; }}
-.rv b {{ color:{GREEN}; font-size:0.78rem; }}
+.resumen table {{ width:100%; table-layout:fixed; border-collapse:collapse; font-size:0.78rem; }}
+.resumen th {{ color:{NAVY}; font-weight:800; text-align:center; padding:0.1rem 0.5rem; line-height:1.1; }}
+.resumen td {{ text-align:center; padding:0.15rem 0.5rem; color:#222; border-top:1px solid #ddd; }}
+.resumen th.l, .resumen td.l {{ text-align:left; width:20%; color:#444; }}
+.resumen th.l {{ color:#555; font-size:0.72rem; }}
+.resumen tr.g td {{ color:{GREEN}; font-weight:700; }}
+.resumen tr:nth-child(2) td:not(.l), .resumen tr:nth-child(3) td:not(.l) {{ font-weight:600; }}
 .dash-title {{ font-family:Segoe UI,Arial,sans-serif; font-size:2rem; font-weight:800; color:{NAVY}; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
 .pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
         margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
