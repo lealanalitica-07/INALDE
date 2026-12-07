@@ -35,7 +35,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 /* Fila superior: título | filtro de escenarios (espacio libre) | tarjetas */
 .st-key-hdr div[data-testid="stColumn"]:nth-child(1), .st-key-hdr div[data-testid="stColumn"]:nth-child(3) {{ flex:0 0 auto !important; }}
 .st-key-hdr div[data-testid="stColumn"]:nth-child(2) {{ flex:1 1 0 !important; }}
-.resumen {{ display:grid; grid-template-columns:11rem repeat(3, 1fr); margin:0 0 0.9rem 0; font-family:Segoe UI,Arial,sans-serif; }}
+.resumen {{ display:grid; grid-template-columns:11rem repeat(3, 1fr); margin:2rem 0 0.9rem 0; font-family:Segoe UI,Arial,sans-serif; }}
 .gh {{ color:#fff; font-weight:400; font-size:0.8rem; text-align:center; line-height:1.1; padding:0.5rem 0.5rem; margin:0 0.3rem;
       border-radius:0.75rem 0.75rem 0 0; display:flex; align-items:center; justify-content:center; box-shadow:0 -0.1rem 0.3rem rgba(0,0,0,.12); }}
 .gl {{ background:#2f4b5e; color:#fff; font-weight:700; font-size:0.78rem; padding:0.4rem 0.8rem; margin:0.3rem 0.6rem 0.3rem 0;
@@ -52,7 +52,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
         margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
 .pill .t {{ display:block; font-size:0.75rem; font-weight:700; color:#555; margin:0 0 0.125rem 0; }}
-.pill b {{ font-size:1.626rem; }} .pill span {{ font-size:0.875rem; font-weight:700; margin:0 1.5rem 0 0.25rem; }}
+.pill b {{ font-size:1.625rem; }} .pill span {{ font-size:0.875rem; font-weight:700; margin:0 1.5rem 0 0.25rem; }}
 .pill i {{ font-style:normal; font-size:1.5rem; color:#b0303f; }}
 .panel {{ position:relative; width:100%; aspect-ratio:1 / 1; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
@@ -63,7 +63,7 @@ header[data-testid="stHeader"] {{ display:none; }}
         padding:0.625rem 0.75rem 0.75rem; box-sizing:border-box; display:flex; flex-direction:column; }}
 .row {{ margin-bottom:0.3125rem; }}
 .lbl {{ font-size:0.875rem; color:#222; line-height:1.05; margin:0; }}
-.val {{ font-size:1.3rem; font-weight:700; line-height:1.1; }} .val small {{ font-size:0.8125rem; font-weight:700; color:#111; margin:0 0.875rem 0 0.375rem; }}
+.val {{ font-size:1.625rem; font-weight:700; line-height:1.1; }} .val small {{ font-size:0.8125rem; font-weight:700; color:#111; margin:0 0.875rem 0 0.375rem; }}
 .pc {{ font-size:1.375rem; font-weight:600; }}
 .ed {{ display:flex; gap:1.625rem; margin-top:0.5rem; }}
 .ed .val {{ color:#000; font-size:1.3125rem; }}
