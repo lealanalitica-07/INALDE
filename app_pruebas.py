@@ -82,7 +82,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .block-container {{ padding:1rem 1rem 0 1rem; max-width:87.5rem; width:100%; }}
 .pills-top {{ margin-bottom:0.75rem; display:flex; align-items:center; gap:1.5rem; }}
 .resumen {{ display:grid; grid-template-columns:11rem repeat(3, 1fr); margin:0 0 0.9rem 0; font-family:Segoe UI,Arial,sans-serif; }}
-.gh {{ color:#fff; font-weight:800; font-size:0.8rem; text-align:center; line-height:1.1; padding:0.5rem 0.5rem; margin:0 0.3rem;
+.gh {{ color:#fff; font-weight:400; font-size:0.8rem; text-align:center; line-height:1.1; padding:0.5rem 0.5rem; margin:0 0.3rem;
       border-radius:0.75rem 0.75rem 0 0; display:flex; align-items:center; justify-content:center; box-shadow:0 -0.1rem 0.3rem rgba(0,0,0,.12); }}
 .gl {{ background:#2f4b5e; color:#fff; font-weight:700; font-size:0.78rem; padding:0.4rem 0.8rem; margin:0.3rem 0.6rem 0.3rem 0;
       border-radius:0.4rem; display:flex; align-items:center; justify-content:flex-end; text-align:right; }}
@@ -94,7 +94,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .thumb {{ width:100%; height:9rem; margin-top:0.5rem; background-size:cover; background-position:center; filter:grayscale(100%); border:0.125rem solid #fff; box-sizing:border-box; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); }}
 .pill-group {{ display:flex; gap:1.125rem; margin-left:auto; }}
 .pill-group .pill {{ margin-right:0; }}
-.dash-title {{ font-family:'Open Sans','Segoe UI',Arial,sans-serif; font-size:2rem; font-weight:800; color:#000; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
+.dash-title {{ font-family:'Open Sans','Segoe UI',Arial,sans-serif; font-size:2rem; font-weight:400; color:#000; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
 .pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
         margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
 .pill .t {{ display:block; font-size:0.75rem; font-weight:700; color:#555; margin:0 0 0.125rem 0; }}
@@ -104,7 +104,7 @@ header[data-testid="stHeader"] {{ display:none; }}
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
 .ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.6rem; background:#f4f4f4; border-radius:0.5rem;
           box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.15); font-family:Segoe UI,Arial,sans-serif;
-          color:{NAVY}; font-weight:800; font-size:1.1875rem; }}
+          color:{NAVY}; font-weight:400; font-size:1.1875rem; }}
 .info {{ position:absolute; left:0; bottom:0; top:36%; width:62%; background:rgba(255,255,255,.72);
         padding:0.625rem 0.75rem 0.75rem; box-sizing:border-box; display:flex; flex-direction:column; }}
 .row {{ margin-bottom:0.3125rem; }}
