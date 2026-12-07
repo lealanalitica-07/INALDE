@@ -92,8 +92,8 @@ div[data-testid="stButtonGroup"] button[aria-pressed="true"] {{ color:#ffffff !i
 details.zoom > summary {{ list-style:none; cursor:zoom-in; display:block; width:100%; height:100%; outline:none; }}
 details.zoom > summary::-webkit-details-marker {{ display:none; }}
 details.zp {{ width:100%; aspect-ratio:1 / 1; }}
-/* Miniatura del plano: alto fijo y compacto (para que el dashboard no crezca hacia abajo). Cambia 8.25rem para hacerla más alta o más baja. */
-details.zt {{ width:100%; height:8.25rem; margin-top:0.5rem; }}
+/* Miniatura del plano: alto fijo y compacto (para que el dashboard no crezca hacia abajo). Cambia 9.5rem para hacerla más alta o más baja. */
+details.zt {{ width:100%; height:9.5rem; margin-top:0.5rem; }}
 /* la fila de paneles es la referencia de posición del zoom */
 div[data-testid="stHorizontalBlock"]:has(details.zoom) {{ position:relative; }}
 div[data-testid="stHorizontalBlock"]:has(details.zoom) :is(div[data-testid="stColumn"], div[data-testid="stVerticalBlock"], div[data-testid="stElementContainer"], div[data-testid="stMarkdown"], div[data-testid="stMarkdownContainer"]) {{ position:static !important; }}
