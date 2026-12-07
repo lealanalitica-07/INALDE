@@ -101,24 +101,39 @@ TARJETAS = (
     '</div>'
 )
 
-# ---------- Fila superior: título | FILTRO ÚNICO de escenarios | tarjetas ----------
+# ---------- Filtro único: SIEMPRE exactamente 3 escenarios ----------
+if "orden" not in st.session_state:
+    st.session_state["orden"] = list(POR_DEFECTO)     # orden en que se fueron eligiendo
+    st.session_state["filtro"] = list(POR_DEFECTO)
+
+
+def _al_cambiar():
+    """Mantiene siempre 3 seleccionados.
+    - Al marcar un 4.º escenario, sale el que se eligió primero.
+    - Al desmarcar uno (quedarían 2), se restaura: para cambiar basta con marcar otro."""
+    previo = st.session_state["orden"]
+    nuevo = list(st.session_state["filtro"])
+    orden = [e for e in previo if e in nuevo] + [e for e in nuevo if e not in previo]
+    while len(orden) > MAX_ESC:
+        orden.pop(0)
+    if len(orden) < MAX_ESC:
+        orden = previo
+    st.session_state["orden"] = orden
+    st.session_state["filtro"] = list(orden)
+
+
+# ---------- Fila superior: título | FILTRO de escenarios | tarjetas ----------
 with st.container(key="hdr"):
     c_tit, c_fil, c_tar = st.columns(3, vertical_alignment="center")
     with c_tit:
         st.markdown(CSS + '<div class="dash-title">Análisis de Escenarios</div>', unsafe_allow_html=True)
     with c_fil:
-        elegidos = st.pills("Escenarios", list(k.index), selection_mode="multi",
-                            default=POR_DEFECTO, key="filtro", label_visibility="collapsed")
+        st.pills("Escenarios", list(k.index), selection_mode="multi", key="filtro",
+                 on_change=_al_cambiar, label_visibility="collapsed")
     with c_tar:
         st.markdown(TARJETAS, unsafe_allow_html=True)
 
-sel = sorted(elegidos or [])
-if not sel:
-    st.info("Selecciona de 1 a 3 escenarios en los botones de arriba para compararlos.")
-    st.stop()
-if len(sel) > MAX_ESC:
-    st.caption(f"Se muestran los {MAX_ESC} primeros escenarios seleccionados (de menor a mayor número).")
-    sel = sel[:MAX_ESC]
+sel = sorted(st.session_state["orden"])     # siempre 3 escenarios
 
 # ---------- Tabla resumen (cambia con el filtro) ----------
 VERDE = ("#c6efce", "#006100", "✔")
