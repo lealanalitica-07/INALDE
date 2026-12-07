@@ -95,14 +95,14 @@ header[data-testid="stHeader"] {{ display:none; }}
 .pill-group {{ display:flex; gap:1.125rem; margin-left:auto; }}
 .pill-group .pill {{ margin-right:0; }}
 .dash-title {{ font-family:'Open Sans','Segoe UI',Arial,sans-serif; font-size:2rem; font-weight:400; color:#000; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
-.pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
+.pill {{ display:inline-block; vertical-align:top; text-align:left; background:transparent; border-radius:0.875rem; padding:0.375rem 1.375rem;
         margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
 .pill .t {{ display:block; font-size:0.75rem; font-weight:700; color:#555; margin:0 0 0.125rem 0; }}
 .pill b {{ font-size:1.625rem; }} .pill span {{ font-size:0.875rem; font-weight:700; margin:0 1.5rem 0 0.25rem; }}
 .pill i {{ font-style:normal; font-size:1.5rem; color:#b0303f; }}
 .panel {{ position:relative; width:100%; aspect-ratio:1 / 1; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
-.ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.6rem; background:#f4f4f4; border-radius:0.5rem;
+.ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.6rem; background:transparent; border-radius:0.5rem;
           box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.15); font-family:Segoe UI,Arial,sans-serif;
           color:{NAVY}; font-weight:400; font-size:1.1875rem; }}
 .info {{ position:absolute; left:0; bottom:0; top:36%; width:62%; background:rgba(255,255,255,.72);
