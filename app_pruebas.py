@@ -24,7 +24,7 @@ def load():
 
 k, img, TOTAL_EVAL, MAX_PUNTOS = load()
 fmt = lambda v: f"{v:,.0f}".replace(",", ".")
-pct = lambda v: f"{v / AREA_SABANA * 100:.0f} %"
+pct = lambda v: pct1(v / AREA_SABANA)     # % sobre el campus Sabana, con 1 decimal
 pct1 = lambda v: f"{v * 100:.1f} %".replace(".", ",")
 
 CSS = f"""
