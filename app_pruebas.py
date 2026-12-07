@@ -74,6 +74,7 @@ resumen = (
 
 st.markdown(f"""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@800&display=swap');
 /* Todo el diseño escala con el ancho del marco: 87.5rem = 1400px */
 html {{ font-size:min(16px, calc(100vw / 87.5)) !important; }}
 .stApp {{ background:#e9e9e9; }}
@@ -93,7 +94,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .thumb {{ width:100%; height:9rem; margin-top:0.5rem; background-size:cover; background-position:center; filter:grayscale(100%); border:0.125rem solid #fff; box-sizing:border-box; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); }}
 .pill-group {{ display:flex; gap:1.125rem; margin-left:auto; }}
 .pill-group .pill {{ margin-right:0; }}
-.dash-title {{ font-family:Segoe UI,Arial,sans-serif; font-size:2rem; font-weight:800; color:{NAVY}; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
+.dash-title {{ font-family:'Open Sans','Segoe UI',Arial,sans-serif; font-size:2rem; font-weight:800; color:#000; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
 .pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
         margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
 .pill .t {{ display:block; font-size:0.75rem; font-weight:700; color:#555; margin:0 0 0.125rem 0; }}
