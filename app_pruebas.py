@@ -45,7 +45,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .bd {{ display:inline-flex; align-items:center; gap:0.35rem; padding:0.1rem 0.7rem; border-radius:0.9rem; font-weight:700; font-size:0.85rem; }}
 .gc.ult {{ border-bottom:none; }}
 .gf {{ background:#fff; margin:0 0.3rem; height:0.4rem; border-radius:0 0 0.75rem 0.75rem; box-shadow:0 0.15rem 0.3rem rgba(0,0,0,.15); }}
-.thumb {{ width:100%; height:9rem; margin-top:0.5rem; background-size:cover; background-position:center; filter:grayscale(100%); border:0.125rem solid #fff; box-sizing:border-box; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); }}
+.thumb {{ width:100%; height:100%; background-size:cover; background-position:center; filter:grayscale(100%); border:0.125rem solid #fff; box-sizing:border-box; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); }}
 .pill-group {{ display:flex; gap:1.125rem; justify-content:flex-end; }}
 .pill-group .pill {{ margin-right:0; }}
 .dash-title {{ font-family:'Open Sans','Segoe UI',Arial,sans-serif; font-size:2rem; font-weight:400; color:#000; line-height:1.1; white-space:nowrap; }}
@@ -88,6 +88,16 @@ div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-pillsActive"],
 div[data-testid="stButtonGroup"] button[kind="pillsActive"],
 div[data-testid="stButtonGroup"] button[aria-checked="true"],
 div[data-testid="stButtonGroup"] button[aria-pressed="true"] {{ color:#ffffff !important; }}
+/* Ampliar imagen al hacer clic: la imagen se agranda sobre toda la pantalla con el fondo oscurecido (clic de nuevo para cerrar) */
+details.zoom > summary {{ list-style:none; cursor:zoom-in; display:block; width:100%; height:100%; outline:none; }}
+details.zoom > summary::-webkit-details-marker {{ display:none; }}
+details.zp {{ width:100%; aspect-ratio:1 / 1; }}
+details.zt {{ width:100%; height:9rem; margin-top:0.5rem; }}
+details.zoom[open] > summary {{ position:fixed; inset:0; width:100vw; height:100vh; z-index:2147483000; background:rgba(0,0,0,.85);
+    display:flex; align-items:center; justify-content:center; cursor:zoom-out; }}
+details.zoom[open] .panel, details.zoom[open] .thumb {{ width:90vw; height:90vh; aspect-ratio:auto; background-size:contain; background-repeat:no-repeat;
+    background-color:transparent; filter:none; border:none; box-shadow:none; margin:0; overflow:visible; }}
+details.zoom[open] .info {{ display:none; }}
 /* Mantener siempre la vista de escritorio (3 paneles lado a lado), también dentro de Canva */
 div[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
 div[data-testid="stColumn"] {{ min-width:0 !important; flex:1 1 0 !important; width:auto !important; }}
@@ -206,7 +216,7 @@ for i, col in enumerate(cols):
         plano = img.loc[e, "Imagen Plano"]
         html = (
             f'<div class="ptitle">{r["Nombre"]}</div>'
-            f'<div class="panel" style="background-image:url(\'{fondo}\')">'
+            f'<details class="zoom zp"><summary><div class="panel" style="background-image:url(\'{fondo}\')">'
             f'<div class="info">'
             + dato("Área adicional", r["Área Adicional"], NAVY)
             + dato("Área total", r["Area Total Nueva"], NAVY, pct(r["Area Total Nueva"]))
@@ -216,8 +226,9 @@ for i, col in enumerate(cols):
               f'<span class="val">{fmt(r["Edificabilidad"])}<small>m2</small></span></div>'
               f'<div><div class="lbl">Huella</div>'
               f'<span class="val">{fmt(r["Huella"])}<small>m2</small></span></div></div>'
-            f'</div></div>'
+            f'</div></div></summary></details>'
         )
         # miniatura del plano en blanco y negro, debajo del panel
-        html += f'<div class="thumb" style="background-image:url(\'{plano}\')"></div>'
+        html += (f'<details class="zoom zt"><summary>'
+                 f'<div class="thumb" style="background-image:url(\'{plano}\')"></div></summary></details>')
         st.markdown(html, unsafe_allow_html=True)
