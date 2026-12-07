@@ -103,7 +103,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .panel {{ position:relative; width:100%; aspect-ratio:1 / 1; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
 .ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.6rem; background:transparent; border-radius:0.5rem;
-          box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.15); font-family:Segoe UI,Arial,sans-serif;
+          box-shadow:none; font-family:Segoe UI,Arial,sans-serif;
           color:{NAVY}; font-weight:400; font-size:1.1875rem; }}
 .info {{ position:absolute; left:0; bottom:0; top:36%; width:62%; background:rgba(255,255,255,.72);
         padding:0.625rem 0.75rem 0.75rem; box-sizing:border-box; display:flex; flex-direction:column; }}
