@@ -38,6 +38,13 @@ header[data-testid="stHeader"] {{ display:none; }}
 /* Fila superior: título | filtro de escenarios (espacio libre) | tarjetas */
 .st-key-hdr div[data-testid="stColumn"]:nth-child(1), .st-key-hdr div[data-testid="stColumn"]:nth-child(3) {{ flex:0 0 auto !important; }}
 .st-key-hdr div[data-testid="stColumn"]:nth-child(2) {{ flex:1 1 0 !important; }}
+/* Alinear al centro vertical título, filtro y tarjetas (sin huecos extra arriba/abajo) */
+.st-key-hdr div[data-testid="stHorizontalBlock"] {{ align-items:center !important; }}
+.st-key-hdr div[data-testid="stColumn"] {{ align-self:center !important; justify-content:center !important; }}
+.st-key-hdr div[data-testid="stVerticalBlock"] {{ gap:0 !important; justify-content:center !important; }}
+.st-key-hdr div[data-testid="stWidgetLabel"] {{ display:none !important; }}
+.st-key-hdr div[data-testid="stElementContainer"], .st-key-hdr div[data-testid="stMarkdown"], .st-key-hdr div[data-testid="stMarkdownContainer"] {{ margin:0 !important; padding:0 !important; }}
+.st-key-hdr div[data-testid="stElementContainer"]:has(> style), .st-key-hdr div[data-testid="stElementContainer"]:empty {{ display:none !important; }}
 .resumen {{ display:grid; grid-template-columns:11rem repeat(3, 1fr); margin:2rem 0 0.9rem 0; font-family:Segoe UI,Arial,sans-serif; }}
 .gh {{ color:#fff; font-weight:400; font-size:0.8rem; text-align:center; line-height:1.1; padding:0.5rem 0.5rem; margin:0 0.3rem;
       border-radius:0.75rem 0.75rem 0 0; display:flex; align-items:center; justify-content:center; box-shadow:0 -0.1rem 0.3rem rgba(0,0,0,.12); }}
