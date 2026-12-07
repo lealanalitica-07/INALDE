@@ -102,7 +102,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .pill i {{ font-style:normal; font-size:1.5rem; color:#b0303f; }}
 .panel {{ position:relative; width:100%; aspect-ratio:1 / 1; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
-.ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.6rem; background:transparent; border-radius:0.5rem;
+.ptitle {{ text-align:center; padding:0.7rem 0.625rem; margin-bottom:0.3rem; background:transparent; border-radius:0.5rem;
           box-shadow:none; font-family:Segoe UI,Arial,sans-serif;
           color:{NAVY}; font-weight:400; font-size:1.1875rem; }}
 .info {{ position:absolute; left:0; bottom:0; top:36%; width:62%; background:rgba(255,255,255,.72);
