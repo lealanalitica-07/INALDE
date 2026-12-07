@@ -3,7 +3,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Escenarios INALDE", layout="wide")
 
-XLSX = "Modelo_Datos_Escenarios_INALDE.xlsx"
+XLSX = "Modelo_Datos_Escenarios_INALDE_pruebas.xlsx"
 AREA_SABANA = 1407577      # Área Campus Sabana (hoja G_Área)
 AREA_INALDE = 26800        # Área INALDE (hoja G_Área)
 PCT_INALDE = 1.9            # % mostrado en la tarjeta superior derecha del informe original
