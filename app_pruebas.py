@@ -6,8 +6,10 @@ st.set_page_config(page_title="Escenarios INALDE", layout="wide")
 XLSX = "Modelo_Datos_Escenarios_INALDE_pruebas.xlsx"
 AREA_SABANA = 1407577      # Área Campus Sabana (hoja G_Área)
 AREA_INALDE = 26800        # Área INALDE (hoja G_Área)
-PCT_INALDE = 1.9            # % mostrado en la tarjeta superior derecha del informe original
+PCT_INALDE = 1.9           # % mostrado en la tarjeta superior derecha del informe original
 NAVY, RED, GREEN = "#14146e", "#e0405a", "#00b050"
+MAX_ESC = 3                # máximo de escenarios que se comparan a la vez (3 paneles)
+POR_DEFECTO = [1, 3, 6]
 
 
 @st.cache_data
@@ -20,59 +22,9 @@ def load():
 k, img = load()
 fmt = lambda v: f"{v:,.0f}".replace(",", ".")
 pct = lambda v: f"{v / AREA_SABANA * 100:.0f} %"
-
-
-# ---------- Tabla resumen (cambia con los escenarios elegidos en los 3 paneles) ----------
-defaults = [1, 3, 6]
-sel = [st.session_state.get(f"p{d}") or d for d in defaults]
-
-
 pct1 = lambda v: f"{v * 100:.1f} %".replace(".", ",")
 
-
-VERDE = ("#c6efce", "#006100", "✔")
-AMARILLO = ("#ffeb9c", "#7a5200", "●")
-ROJO = ("#ffc7ce", "#9c0006", "✖")
-COL_COLORES = ["#579EE0", "#4C8ECB", "#2E71B3"]   # turquesa, pizarra, naranja (cabeceras)
-
-
-def semaforo(valor, valores, mayor_es_mejor):
-    """Verde = mejor, rojo = peor, amarillo = el del medio (o todos iguales)."""
-    mx, mn = max(valores), min(valores)
-    if mx == mn:
-        return AMARILLO
-    mejor, peor = (VERDE, ROJO) if mayor_es_mejor else (ROJO, VERDE)
-    if valor == mx:
-        return mejor
-    if valor == mn:
-        return peor
-    return AMARILLO
-
-
-def fila(nombre, valor_fn, texto_fn, mayor_es_mejor, ultima=False):
-    vals = [valor_fn(e) for e in sel]
-    html = f'<div class="gl">{nombre}</div>'
-    for v, c in zip(vals, COL_COLORES):
-        bg, fg, ico = semaforo(v, vals, mayor_es_mejor)
-        html += (f'<div class="gc{" ult" if ultima else ""}" style="border-bottom-color:{c}">'
-                 f'<span class="bd" style="background:{bg};color:{fg}">{ico} {texto_fn(v)}</span></div>')
-    return html
-
-
-cabecera = '<div class="g0"></div>' + "".join(
-    f'<div class="gh" style="background:{c}">{e}. {k.loc[e, "Nombre"]}</div>'
-    for e, c in zip(sel, COL_COLORES))
-pie = '<div class="g0"></div>' + "".join(f'<div class="gf" style="--c:{c}"></div>' for c in COL_COLORES)
-resumen = (
-    '<div class="resumen">' + cabecera
-    # área urbanizable: más alto = verde, más bajo = rojo
-    + fila("Área urbanizable (m²)", lambda e: k.loc[e, "Area Urbanizable"], fmt, True)
-    # % del campus: al contrario, más alto = rojo, más bajo = verde
-    + fila("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False, ultima=True)
-    + pie + '</div>'
-)
-
-st.markdown(f"""
+CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@800&display=swap');
 /* Todo el diseño escala con el ancho del marco: 87.5rem = 1400px */
@@ -80,7 +32,9 @@ html {{ font-size:min(16px, calc(100vw / 87.5)) !important; }}
 .stApp {{ background:#e9e9e9; }}
 header[data-testid="stHeader"] {{ display:none; }}
 .block-container {{ padding:1rem 1rem 0 1rem; max-width:87.5rem; width:100%; }}
-.pills-top {{ margin-bottom:0.75rem; display:flex; align-items:center; gap:1.5rem; }}
+/* Fila superior: título | filtro de escenarios (espacio libre) | tarjetas */
+.st-key-hdr div[data-testid="stColumn"]:nth-child(1), .st-key-hdr div[data-testid="stColumn"]:nth-child(3) {{ flex:0 0 auto !important; }}
+.st-key-hdr div[data-testid="stColumn"]:nth-child(2) {{ flex:1 1 0 !important; }}
 .resumen {{ display:grid; grid-template-columns:11rem repeat(3, 1fr); margin:0 0 0.9rem 0; font-family:Segoe UI,Arial,sans-serif; }}
 .gh {{ color:#fff; font-weight:400; font-size:0.8rem; text-align:center; line-height:1.1; padding:0.5rem 0.5rem; margin:0 0.3rem;
       border-radius:0.75rem 0.75rem 0 0; display:flex; align-items:center; justify-content:center; box-shadow:0 -0.1rem 0.3rem rgba(0,0,0,.12); }}
@@ -92,9 +46,9 @@ header[data-testid="stHeader"] {{ display:none; }}
 .gc.ult {{ border-bottom:none; }}
 .gf {{ background:#fff; margin:0 0.3rem; height:0.4rem; border-radius:0 0 0.75rem 0.75rem; box-shadow:0 0.15rem 0.3rem rgba(0,0,0,.15); }}
 .thumb {{ width:100%; height:9rem; margin-top:0.5rem; background-size:cover; background-position:center; filter:grayscale(100%); border:0.125rem solid #fff; box-sizing:border-box; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); }}
-.pill-group {{ display:flex; gap:1.125rem; margin-left:auto; }}
+.pill-group {{ display:flex; gap:1.125rem; justify-content:flex-end; }}
 .pill-group .pill {{ margin-right:0; }}
-.dash-title {{ font-family:'Open Sans','Segoe UI',Arial,sans-serif; font-size:2rem; font-weight:400; color:#000; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
+.dash-title {{ font-family:'Open Sans','Segoe UI',Arial,sans-serif; font-size:2rem; font-weight:400; color:#000; line-height:1.1; white-space:nowrap; }}
 .pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
         margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
 .pill .t {{ display:block; font-size:0.75rem; font-weight:700; color:#555; margin:0 0 0.125rem 0; }}
@@ -138,39 +92,111 @@ div[data-testid="stButtonGroup"] button[aria-pressed="true"] {{ color:#ffffff !i
 div[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
 div[data-testid="stColumn"] {{ min-width:0 !important; flex:1 1 0 !important; width:auto !important; }}
 </style>
-<div class="pills-top">
- <div class="dash-title">Análisis de Escenarios</div>
- <div class="pill-group"><span class="pill"><span class="t">Área total predios U. Sabana</span><b>{fmt(AREA_SABANA)}</b><span>m2</span><i>100 %</i></span>
- <span class="pill"><span class="t">Área de Campus INALDE Hoy</span><b>{fmt(AREA_INALDE)}</b><span>m2</span><i>{PCT_INALDE} %</i></span></div>
-</div>
-{resumen}
-""", unsafe_allow_html=True)
+"""
 
+TARJETAS = (
+    '<div class="pill-group">'
+    f'<span class="pill"><span class="t">Área total predios U. Sabana</span><b>{fmt(AREA_SABANA)}</b><span>m2</span><i>100 %</i></span>'
+    f'<span class="pill"><span class="t">Área de Campus INALDE Hoy</span><b>{fmt(AREA_INALDE)}</b><span>m2</span><i>{PCT_INALDE} %</i></span>'
+    '</div>'
+)
+
+# ---------- Fila superior: título | FILTRO ÚNICO de escenarios | tarjetas ----------
+with st.container(key="hdr"):
+    c_tit, c_fil, c_tar = st.columns(3, vertical_alignment="center")
+    with c_tit:
+        st.markdown(CSS + '<div class="dash-title">Análisis de Escenarios</div>', unsafe_allow_html=True)
+    with c_fil:
+        elegidos = st.pills("Escenarios", list(k.index), selection_mode="multi",
+                            default=POR_DEFECTO, key="filtro", label_visibility="collapsed")
+    with c_tar:
+        st.markdown(TARJETAS, unsafe_allow_html=True)
+
+sel = sorted(elegidos or [])
+if not sel:
+    st.info("Selecciona de 1 a 3 escenarios en los botones de arriba para compararlos.")
+    st.stop()
+if len(sel) > MAX_ESC:
+    st.caption(f"Se muestran los {MAX_ESC} primeros escenarios seleccionados (de menor a mayor número).")
+    sel = sel[:MAX_ESC]
+
+# ---------- Tabla resumen (cambia con el filtro) ----------
+VERDE = ("#c6efce", "#006100", "✔")
+AMARILLO = ("#ffeb9c", "#7a5200", "●")
+ROJO = ("#ffc7ce", "#9c0006", "✖")
+COL_COLORES = ["#579EE0", "#4C8ECB", "#2E71B3"]   # colores de las cabeceras por columna
+VACIO = '<div class="g0"></div>'
+
+
+def semaforo(valor, valores, mayor_es_mejor):
+    """Verde = mejor, rojo = peor, amarillo = el del medio (o todos iguales)."""
+    mx, mn = max(valores), min(valores)
+    if mx == mn:
+        return AMARILLO
+    mejor, peor = (VERDE, ROJO) if mayor_es_mejor else (ROJO, VERDE)
+    if valor == mx:
+        return mejor
+    if valor == mn:
+        return peor
+    return AMARILLO
+
+
+def fila_tabla(nombre, valor_fn, texto_fn, mayor_es_mejor, ultima=False):
+    vals = [valor_fn(e) for e in sel]
+    html = f'<div class="gl">{nombre}</div>'
+    for i in range(MAX_ESC):
+        if i >= len(sel):
+            html += VACIO
+            continue
+        bg, fg, ico = semaforo(vals[i], vals, mayor_es_mejor)
+        html += (f'<div class="gc{" ult" if ultima else ""}" style="border-bottom-color:{COL_COLORES[i]}">'
+                 f'<span class="bd" style="background:{bg};color:{fg}">{ico} {texto_fn(vals[i])}</span></div>')
+    return html
+
+
+cabecera = VACIO + "".join(
+    f'<div class="gh" style="background:{COL_COLORES[i]}">{sel[i]}. {k.loc[sel[i], "Nombre"]}</div>'
+    if i < len(sel) else VACIO for i in range(MAX_ESC))
+pie = VACIO + "".join(
+    f'<div class="gf"></div>' if i < len(sel) else VACIO for i in range(MAX_ESC))
+resumen = (
+    '<div class="resumen">' + cabecera
+    # área urbanizable: más alto = verde, más bajo = rojo
+    + fila_tabla("Área urbanizable (m²)", lambda e: k.loc[e, "Area Urbanizable"], fmt, True)
+    # % del campus: al contrario, más alto = rojo, más bajo = verde
+    + fila_tabla("% del campus Sabana", lambda e: k.loc[e, "Area Urbanizable"] / AREA_SABANA, pct1, False, ultima=True)
+    + pie + '</div>'
+)
+st.markdown(resumen, unsafe_allow_html=True)
+
+# ---------- Paneles (uno por escenario seleccionado) ----------
 cols = st.columns(3, gap="medium")
 
-for col, d in zip(cols, defaults):
+
+def dato(lbl, valor, color, porc=None):
+    p = f'<span class="pc" style="color:{color}">{porc}</span>' if porc else ""
+    return (f'<div class="row"><div class="lbl">{lbl}</div>'
+            f'<span class="val" style="color:{color}">{fmt(valor)}<small>m2</small></span>{p}</div>')
+
+
+for i, col in enumerate(cols):
+    if i >= len(sel):
+        continue
+    e = sel[i]
     with col:
-        e = st.pills("Escenario", list(k.index), default=d, key=f"p{d}",
-                     label_visibility="collapsed") or d
         r = k.loc[e]
         fondo = img.loc[e, "Opción 2"]
         if pd.isna(fondo):                       # el escenario 7 no tiene Opción 2
             fondo = img.loc[e, "Imagen Propuesta"]
-
-        def fila(lbl, valor, color, porc=None):
-            p = f'<span class="pc" style="color:{color}">{porc}</span>' if porc else ""
-            return (f'<div class="row"><div class="lbl">{lbl}</div>'
-                    f'<span class="val" style="color:{color}">{fmt(valor)}<small>m2</small></span>{p}</div>')
-
         plano = img.loc[e, "Imagen Plano"]
         html = (
             f'<div class="ptitle">{r["Nombre"]}</div>'
             f'<div class="panel" style="background-image:url(\'{fondo}\')">'
             f'<div class="info">'
-            + fila("Área adicional", r["Área Adicional"], NAVY)
-            + fila("Área total", r["Area Total Nueva"], NAVY, pct(r["Area Total Nueva"]))
-            + fila("Área afectada", r["Área Afectada"], RED)
-            + fila("Área urbanizable", r["Area Urbanizable"], GREEN, pct(r["Area Urbanizable"]))
+            + dato("Área adicional", r["Área Adicional"], NAVY)
+            + dato("Área total", r["Area Total Nueva"], NAVY, pct(r["Area Total Nueva"]))
+            + dato("Área afectada", r["Área Afectada"], RED)
+            + dato("Área urbanizable", r["Area Urbanizable"], GREEN, pct(r["Area Urbanizable"]))
             + f'<div class="ed"><div><div class="lbl">Edificabilidad</div>'
               f'<span class="val">{fmt(r["Edificabilidad"])}<small>m2</small></span></div>'
               f'<div><div class="lbl">Huella</div>'
