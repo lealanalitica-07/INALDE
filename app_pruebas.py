@@ -92,9 +92,8 @@ div[data-testid="stButtonGroup"] button[aria-pressed="true"] {{ color:#ffffff !i
 details.zoom > summary {{ list-style:none; cursor:zoom-in; display:block; width:100%; height:100%; outline:none; }}
 details.zoom > summary::-webkit-details-marker {{ display:none; }}
 details.zp {{ width:100%; aspect-ratio:1 / 1; }}
-/* La miniatura se estira para llenar el alto que sobra del marco (sin espacio en blanco abajo).
-   53rem = alto aprox. de todo lo que está arriba; 45px = barra 'Built with Streamlit' del modo embed. Mínimo 9rem. */
-details.zt {{ width:100%; height:max(9rem, calc(100vh - 53rem - 45px)); margin-top:0.5rem; }}
+/* Miniatura del plano: alto fijo y compacto (para que el dashboard no crezca hacia abajo). Cambia 5.5rem para hacerla más alta o más baja. */
+details.zt {{ width:100%; height:5.5rem; margin-top:0.5rem; }}
 /* la fila de paneles es la referencia de posición del zoom */
 div[data-testid="stHorizontalBlock"]:has(details.zoom) {{ position:relative; }}
 div[data-testid="stHorizontalBlock"]:has(details.zoom) :is(div[data-testid="stColumn"], div[data-testid="stVerticalBlock"], div[data-testid="stElementContainer"], div[data-testid="stMarkdown"], div[data-testid="stMarkdownContainer"]) {{ position:static !important; }}
