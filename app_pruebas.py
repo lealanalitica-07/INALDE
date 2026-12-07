@@ -91,6 +91,8 @@ header[data-testid="stHeader"] {{ display:none; }}
 .gc.ult {{ border-bottom:none; }}
 .gf {{ background:#fff; margin:0 0.3rem; height:0.4rem; border-radius:0 0 0.75rem 0.75rem; box-shadow:0 0.15rem 0.3rem rgba(0,0,0,.15); }}
 .thumb {{ width:100%; height:9rem; margin-top:0.5rem; background-size:cover; background-position:center; filter:grayscale(100%); border:0.125rem solid #fff; box-sizing:border-box; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); }}
+.pill-group {{ display:flex; gap:1.125rem; margin-left:auto; }}
+.pill-group .pill {{ margin-right:0; }}
 .dash-title {{ font-family:Segoe UI,Arial,sans-serif; font-size:2rem; font-weight:800; color:{NAVY}; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
 .pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
         margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
@@ -119,9 +121,9 @@ div[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
 div[data-testid="stColumn"] {{ min-width:0 !important; flex:1 1 0 !important; width:auto !important; }}
 </style>
 <div class="pills-top">
- <div class="dash-title">Análisis de<br>Escenarios</div>
- <span class="pill"><span class="t">Área total predios U. Sabana</span><b>{fmt(AREA_SABANA)}</b><span>m2</span><i>100 %</i></span>
- <span class="pill"><span class="t">Área de Campus INALDE Hoy</span><b>{fmt(AREA_INALDE)}</b><span>m2</span><i>{PCT_INALDE} %</i></span>
+ <div class="dash-title">Análisis de Escenarios</div>
+ <div class="pill-group"><span class="pill"><span class="t">Área total predios U. Sabana</span><b>{fmt(AREA_SABANA)}</b><span>m2</span><i>100 %</i></span>
+ <span class="pill"><span class="t">Área de Campus INALDE Hoy</span><b>{fmt(AREA_INALDE)}</b><span>m2</span><i>{PCT_INALDE} %</i></span></div>
 </div>
 {resumen}
 """, unsafe_allow_html=True)
