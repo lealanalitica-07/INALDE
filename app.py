@@ -37,7 +37,7 @@ header[data-testid="stHeader"] {{ display:none; }}
 .pill i {{ font-style:normal; font-size:1.5rem; color:#b0303f; }}
 .panel {{ position:relative; height:47.5rem; background-size:cover; background-position:center;
          font-family:Segoe UI,Arial,sans-serif; overflow:hidden; }}
-.ptitle {{ position:absolute; top:0.375rem; left:0; right:0; padding:1.375rem 0.625rem; text-align:center;
+.ptitle {{ position:absolute; top:0; left:0; right:0; padding:1.375rem 0.625rem; text-align:center;
           background:rgba(255,255,255,.62); color:{NAVY}; font-weight:800; font-size:1.1875rem; }}
 .info {{ position:absolute; left:0; bottom:0; top:41%; width:56%; background:rgba(255,255,255,.72);
         padding:0.625rem 0.75rem 0.75rem; box-sizing:border-box; display:flex; flex-direction:column; }}
@@ -48,8 +48,10 @@ header[data-testid="stHeader"] {{ display:none; }}
 .ed {{ display:flex; gap:1.625rem; margin-top:0.5rem; }}
 .ed .val {{ color:#000; font-size:1.3125rem; }}
 .thumb {{ flex:1 1 auto; min-height:5.625rem; margin-top:0.625rem; background-size:cover; background-position:center; border:0.125rem solid #fff; }}
-div[data-testid="stPills"], div[data-testid="stButtonGroup"], div[data-testid="stPills"] > div {{
-    display:flex; justify-content:center; width:100%; }}
+div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
+div[data-testid="stElementContainer"]:has(div[data-testid="stPills"]) {{ display:flex !important; justify-content:center !important; width:100% !important; }}
+div[data-testid="stPills"], div[data-testid="stButtonGroup"] {{ display:flex !important; justify-content:center !important; width:auto !important; margin:0 auto !important; }}
+div[data-testid="stPills"] *, div[data-testid="stButtonGroup"] * {{ justify-content:center !important; }}
 div[data-testid="stPills"] button {{ border-radius:0; }}
 /* Mantener siempre la vista de escritorio (3 paneles lado a lado), también dentro de Canva */
 div[data-testid="stHorizontalBlock"] {{ flex-wrap:nowrap !important; }}
