@@ -33,7 +33,7 @@ pct1 = lambda v: f"{v * 100:.1f} %".replace(".", ",")
 VERDE = ("#c6efce", "#006100", "✔")
 AMARILLO = ("#ffeb9c", "#7a5200", "●")
 ROJO = ("#ffc7ce", "#9c0006", "✖")
-COL_COLORES = ["#00b4c5", "#188092", "#2f4b5e"]   # turquesa, pizarra, naranja (cabeceras)
+COL_COLORES = ["#1E88E5", "#1976D2", "#1565C0"]   # turquesa, pizarra, naranja (cabeceras)
 
 
 def semaforo(valor, valores, mayor_es_mejor):
