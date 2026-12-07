@@ -6,7 +6,7 @@ st.set_page_config(page_title="Escenarios INALDE", layout="wide")
 XLSX = "Modelo_Datos_Escenarios_INALDE_pruebas.xlsx"
 AREA_SABANA = 1407577      # Área Campus Sabana (hoja G_Área)
 AREA_INALDE = 26800        # Área INALDE (hoja G_Área)
-PCT_INALDE = 1.9            # % mostrado en la tarjeta superior derecha del informe original
+PCT_INALDE = 53            # % mostrado en la tarjeta superior derecha del informe original
 NAVY, RED, GREEN = "#14146e", "#e0405a", "#00b050"
 
 
@@ -21,6 +21,32 @@ k, img = load()
 fmt = lambda v: f"{v:,.0f}".replace(",", ".")
 pct = lambda v: f"{v / AREA_SABANA * 100:.0f} %"
 
+
+# ---------- Tabla resumen (cambia con los escenarios elegidos en los 3 paneles) ----------
+defaults = [1, 3, 6]
+sel = [st.session_state.get(f"p{d}") or d for d in defaults]
+urb_total = sum(k.loc[e, "Area Urbanizable"] for e in sel)
+
+
+def celdas(fn):
+    return "".join(f"<td>{fn(e)}</td>" for e in sel)
+
+
+head = "".join(f'<th>{e}. {k.loc[e, "Nombre"]}</th>' for e in sel)
+pct1 = lambda v: f"{v * 100:.1f} %".replace(".", ",")
+max_urb = max(k.loc[e, "Area Urbanizable"] for e in sel)
+resumen = (
+    '<div class="resumen"><div class="rtitle">Resumen · área urbanizable ponderada</div><table>'
+    f'<tr><th></th>{head}</tr>'
+    f'<tr><td class="l">Área total (m²)</td>{celdas(lambda e: fmt(k.loc[e, "Area Total Nueva"]))}</tr>'
+    f'<tr><td class="l">Área afectada (m²)</td>{celdas(lambda e: fmt(k.loc[e, "Área Afectada"]))}</tr>'
+    f'<tr class="g"><td class="l">Área urbanizable (m²)</td>{celdas(lambda e: fmt(k.loc[e, "Area Urbanizable"]))}</tr>'
+    f'<tr><td class="l">% urbanizable del predio</td>{celdas(lambda e: pct1(k.loc[e, "Area Urbanizable"] / k.loc[e, "Area Total Nueva"]))}</tr>'
+    f'<tr><td class="l">% urbanizable del campus</td>{celdas(lambda e: pct1(k.loc[e, "Area Urbanizable"] / AREA_SABANA))}</tr>'
+    f'<tr class="g"><td class="l">Ponderación entre escenarios</td>{celdas(lambda e: pct1(k.loc[e, "Area Urbanizable"] / urb_total))}</tr>'
+    '</table></div>'
+)
+
 st.markdown(f"""
 <style>
 /* Todo el diseño escala con el ancho del marco: 87.5rem = 1400px */
@@ -29,6 +55,13 @@ html {{ font-size:min(16px, calc(100vw / 87.5)) !important; }}
 header[data-testid="stHeader"] {{ display:none; }}
 .block-container {{ padding:1rem 1rem 0 1rem; max-width:87.5rem; width:100%; }}
 .pills-top {{ margin-bottom:1.375rem; display:flex; align-items:center; gap:1.5rem; }}
+.resumen {{ flex:1; min-width:0; background:#f4f4f4; border-radius:0.875rem; padding:0.5rem 0.9rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); font-family:Segoe UI,Arial,sans-serif; }}
+.rtitle {{ font-size:0.75rem; font-weight:700; color:#555; margin-bottom:0.25rem; }}
+.resumen table {{ width:100%; border-collapse:collapse; font-size:0.75rem; }}
+.resumen th {{ color:{NAVY}; font-weight:800; text-align:right; padding:0.1rem 0.4rem; line-height:1.1; vertical-align:bottom; }}
+.resumen td {{ text-align:right; padding:0.15rem 0.4rem; color:#222; border-top:1px solid #ddd; }}
+.resumen td.l {{ text-align:left; color:#444; }}
+.resumen tr.g td {{ color:{GREEN}; font-weight:700; }}
 .dash-title {{ font-family:Segoe UI,Arial,sans-serif; font-size:2rem; font-weight:800; color:{NAVY}; line-height:1.1; margin-right:3rem; white-space:nowrap; }}
 .pill {{ display:inline-block; vertical-align:top; text-align:left; background:#f4f4f4; border-radius:0.875rem; padding:0.375rem 1.375rem;
         margin-right:1.125rem; box-shadow:0 0.125rem 0.25rem rgba(0,0,0,.2); color:#6e1a2a; font-family:Segoe UI,Arial; }}
@@ -61,10 +94,10 @@ div[data-testid="stColumn"] {{ min-width:0 !important; flex:1 1 0 !important; wi
  <div class="dash-title">Análisis de<br>Escenarios</div>
  <span class="pill"><span class="t">Área total predios U. Sabana</span><b>{fmt(AREA_SABANA)}</b><span>m2</span><i>100 %</i></span>
  <span class="pill"><span class="t">Área de Campus INALDE Hoy</span><b>{fmt(AREA_INALDE)}</b><span>m2</span><i>{PCT_INALDE} %</i></span>
+{resumen}
 </div>
 """, unsafe_allow_html=True)
 
-defaults = [1, 3, 6]
 cols = st.columns(3, gap="medium")
 
 for col, d in zip(cols, defaults):
