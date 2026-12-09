@@ -1,9 +1,12 @@
+import base64
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Escenarios INALDE", layout="wide")
 
-XLSX = "Modelo_Datos_Escenarios_INALDE_pruebas.xlsx"
+XLSX = str(Path(__file__).parent / "Modelo_Datos_Escenarios_INALDE_pruebas.xlsx")
 AREA_SABANA = 1407577      # Área Campus Sabana (hoja G_Área)
 AREA_INALDE = 26800        # Área INALDE (hoja G_Área)
 PCT_INALDE = 1.9           # % mostrado en la tarjeta superior derecha del informe original
@@ -13,7 +16,7 @@ POR_DEFECTO = [1, 3, 6]
 
 
 @st.cache_data
-def load():
+def load(version):          # "version" = fecha de modificación del Excel: si cambia el archivo, se recarga solo
     k = pd.read_excel(XLSX, sheet_name="Resumen_KPIs").set_index("Escenario")
     img = pd.read_excel(XLSX, sheet_name="Imagenes").set_index("Escenario")
     ev = pd.read_excel(XLSX, sheet_name="Evaluación")
@@ -22,9 +25,31 @@ def load():
     return k, img, ev.sum(), len(ev) * 5                 # total por escenario y puntaje máximo
 
 
-k, img, TOTAL_EVAL, MAX_PUNTOS = load()
+k, img, TOTAL_EVAL, MAX_PUNTOS = load(Path(XLSX).stat().st_mtime)
+
+# Si existe la carpeta "imagenes/" (creada con optimizar_imagenes.py) se usan esas versiones livianas;
+# si no, se usan los links del Excel (ibb.co), que pueden cargar lento por el peso de los PNG.
+CARPETA_IMG = Path(__file__).parent / "imagenes"
+
+
+@st.cache_data
+def _leer_imagen(ruta, version):
+    return "data:image/jpeg;base64," + base64.b64encode(Path(ruta).read_bytes()).decode()
+
+
+def imagen_local(nombre):
+    f = CARPETA_IMG / nombre
+    if f.exists():
+        return _leer_imagen(str(f), f.stat().st_mtime)
+    return None
+
+
+def fuente(e, slug, url):
+    return imagen_local(f"esc{e}_{slug}.jpg") or url
+
+
 fmt = lambda v: f"{v:,.0f}".replace(",", ".")
-pct = lambda v: f"{v / AREA_SABANA * 100:.0f} %"
+pct = lambda v: pct1(v / AREA_SABANA)     # % sobre el campus Sabana, con 1 decimal
 pct1 = lambda v: f"{v * 100:.1f} %".replace(".", ",")
 
 CSS = f"""
@@ -229,10 +254,11 @@ for i, col in enumerate(cols):
     e = sel[i]
     with col:
         r = k.loc[e]
-        fondo = img.loc[e, "Opción 2"]
-        if pd.isna(fondo):                       # el escenario 7 no tiene Opción 2
-            fondo = img.loc[e, "Imagen Propuesta"]
-        plano = img.loc[e, "Imagen Plano"]
+        if pd.isna(img.loc[e, "Opción 2"]):      # el escenario 7 no tiene Opción 2
+            fondo = fuente(e, "propuesta", img.loc[e, "Imagen Propuesta"])
+        else:
+            fondo = fuente(e, "opcion2", img.loc[e, "Opción 2"])
+        plano = fuente(e, "plano", img.loc[e, "Imagen Plano"])
         html = (
             f'<div class="ptitle">{r["Nombre"]}</div>'
             f'<details class="zoom zp"><summary><div class="panel" style="background-image:url(\'{fondo}\')">'
