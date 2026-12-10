@@ -164,11 +164,14 @@ for i, e in enumerate(POR_DEFECTO[:MAX_ESC]):
 
 def _al_cambiar(i):
     """Cada panel siempre muestra un escenario: si se desmarca el actual, se restaura.
-    Para cambiar basta con hacer clic en otro escenario."""
-    if st.session_state[f"esc_{i}"] is None:
+    Para cambiar basta con hacer clic en otro escenario.
+    Un escenario ya elegido en otro panel no se puede elegir (también se restaura)."""
+    nuevo = st.session_state[f"esc_{i}"]
+    otros = [st.session_state[f"esc_{j}"] for j in range(MAX_ESC) if j != i]
+    if nuevo is None or nuevo in otros:
         st.session_state[f"esc_{i}"] = st.session_state[f"esc_prev_{i}"]
     else:
-        st.session_state[f"esc_prev_{i}"] = st.session_state[f"esc_{i}"]
+        st.session_state[f"esc_prev_{i}"] = nuevo
 
 
 # ---------- Fila superior: título | (espacio libre) | tarjetas ----------
@@ -247,9 +250,18 @@ for i, col in enumerate(cols):
     if i >= len(sel):
         continue
     with col:
-        # filtro independiente de este panel
-        st.pills(f"Escenario panel {i + 1}", list(k.index), selection_mode="single", key=f"esc_{i}",
-                 on_change=_al_cambiar, args=(i,), label_visibility="collapsed")
+        # filtro independiente de este panel: los escenarios ya elegidos en los otros
+        # paneles se ven transparentes y no se pueden seleccionar
+        opciones = list(k.index)
+        ocupados = [opciones.index(sel[j]) + 1 for j in range(MAX_ESC) if j != i and sel[j] in opciones]
+        if ocupados:
+            reglas = ", ".join(f'.st-key-filtro_{i} div[data-testid="stButtonGroup"] button:nth-of-type({n})'
+                               for n in ocupados)
+            st.markdown(f"<style>{reglas} {{ opacity:.3 !important; pointer-events:none !important; cursor:not-allowed !important; }}</style>",
+                        unsafe_allow_html=True)
+        with st.container(key=f"filtro_{i}"):
+            st.pills(f"Escenario panel {i + 1}", opciones, selection_mode="single", key=f"esc_{i}",
+                     on_change=_al_cambiar, args=(i,), label_visibility="collapsed")
         e = st.session_state[f"esc_{i}"]
         r = k.loc[e]
         if pd.isna(img.loc[e, "Opción 2"]):      # el escenario 7 no tiene Opción 2
