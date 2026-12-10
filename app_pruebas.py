@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as components
 
 st.set_page_config(page_title="Escenarios INALDE", layout="wide")
 
@@ -288,33 +287,3 @@ for i, col in enumerate(cols):
         html += (f'<details class="zoom zt"><summary>'
                  f'<div class="thumb" style="background-image:url(\'{plano}\')"></div></summary></details>')
         st.markdown(html, unsafe_allow_html=True)
-
-# ---------- Llenar el alto de la ventana (p. ej. al incrustar en Canva) ----------
-# Si el dashboard es más bajo que la ventana, las miniaturas del plano crecen hasta
-# ocupar el espacio que sobra abajo. Si el contenido ya es más alto, no cambia nada.
-st.markdown('<style>.st-key-ajuste_alto { display:none !important; }</style>', unsafe_allow_html=True)
-with st.container(key="ajuste_alto"):
-    components.html("""
-<script>
-(function () {
-  const w = window.parent, d = w.document;
-  const BASE = 9.5 * parseFloat(getComputedStyle(d.documentElement).fontSize);  // alto normal de la miniatura
-  const MARGEN = 16;   // px libres al final
-  function ajustar() {
-    const mins = d.querySelectorAll('details.zt');
-    if (!mins.length) return;
-    const sc = d.querySelector('[data-testid="stMain"]') || d.scrollingElement;
-    const scroll = (sc ? sc.scrollTop : 0) + (w.scrollY || 0);
-    let fondo = 0, actual = 0;
-    mins.forEach(m => { const r = m.getBoundingClientRect(); fondo = Math.max(fondo, r.bottom + scroll); actual = r.height; });
-    const nuevo = Math.max(BASE, Math.floor(actual + (w.innerHeight - MARGEN - fondo)));
-    if (Math.abs(nuevo - actual) > 1) mins.forEach(m => { m.style.height = nuevo + 'px'; });
-  }
-  let t = null;
-  const programar = () => { clearTimeout(t); t = setTimeout(ajustar, 120); };
-  w.addEventListener('resize', programar);
-  new w.MutationObserver(programar).observe(d.body, { childList: true, subtree: true });
-  [0, 300, 1000, 2500].forEach(ms => setTimeout(ajustar, ms));
-})();
-</script>
-""", height=0)
