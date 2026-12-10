@@ -60,7 +60,7 @@ html {{ font-size:min(16px, calc(100vw / 87.5)) !important; }}
 .stApp {{ background:#e9e9e9; }}
 header[data-testid="stHeader"] {{ display:none; }}
 .block-container {{ padding:1rem 1rem 0 1rem; max-width:87.5rem; width:100%; }}
-/* Fila superior: título | filtro de escenarios (espacio libre) | tarjetas */
+/* Fila superior: título | espacio libre | tarjetas */
 .st-key-hdr div[data-testid="stColumn"]:nth-child(1), .st-key-hdr div[data-testid="stColumn"]:nth-child(3) {{ flex:0 0 auto !important; }}
 .st-key-hdr div[data-testid="stColumn"]:nth-child(2) {{ flex:1 1 0 !important; }}
 /* Alinear al centro vertical título, filtro y tarjetas (sin huecos extra arriba/abajo) */
@@ -110,7 +110,7 @@ div[data-testid="stElementContainer"]:has(div[data-testid="stPills"]) {{ display
 div[data-testid="stPills"], div[data-testid="stButtonGroup"] {{ display:flex !important; justify-content:center !important; width:auto !important; margin:0 auto !important; }}
 div[data-testid="stPills"] *, div[data-testid="stButtonGroup"] * {{ justify-content:center !important; }}
 div[data-testid="stPills"] button {{ border-radius:0; }}
-/* Selector de escenarios: sin seleccionar = blanco; seleccionado = relleno pizarra, sin borde rojo */
+/* Selectores de escenario (uno por panel): sin seleccionar = blanco; seleccionado = relleno pizarra, sin borde rojo */
 div[data-testid="stButtonGroup"] button {{ background:#ffffff !important; border:1px solid #cfcfcf !important; box-shadow:none !important; outline:none !important; }}
 div[data-testid="stButtonGroup"] button, div[data-testid="stButtonGroup"] button * {{ color:#2f4b5e !important; }}
 div[data-testid="stButtonGroup"] button:hover {{ background:#eef1f3 !important; }}
@@ -153,41 +153,36 @@ TARJETAS = (
     '</div>'
 )
 
-# ---------- Filtro único: SIEMPRE exactamente 3 escenarios ----------
-if "orden" not in st.session_state:
-    st.session_state["orden"] = list(POR_DEFECTO)     # orden en que se fueron eligiendo
-    st.session_state["filtro"] = list(POR_DEFECTO)
+# ---------- Tres filtros independientes: uno encima de cada panel ----------
+# Cada panel tiene su propio selector (claves "esc_0", "esc_1", "esc_2").
+# Se inicializan con los escenarios por defecto (1, 3 y 6).
+for i, e in enumerate(POR_DEFECTO[:MAX_ESC]):
+    if f"esc_{i}" not in st.session_state:
+        st.session_state[f"esc_{i}"] = e
+        st.session_state[f"esc_prev_{i}"] = e
 
 
-def _al_cambiar():
-    """Mantiene siempre 3 seleccionados.
-    - Al marcar un 4.º escenario, sale el que se eligió primero.
-    - Al desmarcar uno (quedarían 2), se restaura: para cambiar basta con marcar otro."""
-    previo = st.session_state["orden"]
-    nuevo = list(st.session_state["filtro"])
-    orden = [e for e in previo if e in nuevo] + [e for e in nuevo if e not in previo]
-    while len(orden) > MAX_ESC:
-        orden.pop(0)
-    if len(orden) < MAX_ESC:
-        orden = previo
-    st.session_state["orden"] = orden
-    st.session_state["filtro"] = list(orden)
+def _al_cambiar(i):
+    """Cada panel siempre muestra un escenario: si se desmarca el actual, se restaura.
+    Para cambiar basta con hacer clic en otro escenario."""
+    if st.session_state[f"esc_{i}"] is None:
+        st.session_state[f"esc_{i}"] = st.session_state[f"esc_prev_{i}"]
+    else:
+        st.session_state[f"esc_prev_{i}"] = st.session_state[f"esc_{i}"]
 
 
-# ---------- Fila superior: título | FILTRO de escenarios | tarjetas ----------
+# ---------- Fila superior: título | (espacio libre) | tarjetas ----------
 with st.container(key="hdr"):
     c_tit, c_fil, c_tar = st.columns(3, vertical_alignment="center")
     with c_tit:
         st.markdown(CSS + '<div class="dash-title">Análisis de Escenarios</div>', unsafe_allow_html=True)
-    with c_fil:
-        st.pills("Escenarios", list(k.index), selection_mode="multi", key="filtro",
-                 on_change=_al_cambiar, label_visibility="collapsed")
     with c_tar:
         st.markdown(TARJETAS, unsafe_allow_html=True)
 
-sel = sorted(st.session_state["orden"])     # siempre 3 escenarios
+# escenario elegido en cada panel, en el orden de los paneles (izquierda → derecha)
+sel = [st.session_state[f"esc_{i}"] for i in range(MAX_ESC)]
 
-# ---------- Tabla resumen (cambia con el filtro) ----------
+# ---------- Tabla resumen (cambia con los 3 filtros de los paneles) ----------
 VERDE = ("#c6efce", "#006100", "✔")
 AMARILLO = ("#ffeb9c", "#7a5200", "●")
 ROJO = ("#ffc7ce", "#9c0006", "✖")
@@ -251,8 +246,11 @@ def dato(lbl, valor, color, porc=None):
 for i, col in enumerate(cols):
     if i >= len(sel):
         continue
-    e = sel[i]
     with col:
+        # filtro independiente de este panel
+        st.pills(f"Escenario panel {i + 1}", list(k.index), selection_mode="single", key=f"esc_{i}",
+                 on_change=_al_cambiar, args=(i,), label_visibility="collapsed")
+        e = st.session_state[f"esc_{i}"]
         r = k.loc[e]
         if pd.isna(img.loc[e, "Opción 2"]):      # el escenario 7 no tiene Opción 2
             fondo = fuente(e, "propuesta", img.loc[e, "Imagen Propuesta"])
