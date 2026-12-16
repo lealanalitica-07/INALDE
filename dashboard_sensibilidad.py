@@ -198,10 +198,11 @@ with f1a, st.container(key="card_barras"):
              for a in elegidas for v in variables]
     largo = pd.DataFrame(filas)
     escala = alt.Scale(domain=variables, range=[VARIABLES[v] for v in variables])
-    ancho = max(3, min(16, int(120 / (len(variables) + 1))))
-    barras = alt.Chart(largo).mark_bar(cornerRadiusTopLeft=2, cornerRadiusTopRight=2, size=ancho).encode(
-        x=alt.X("Alt:N", sort=orden_alt, title=None, axis=alt.Axis(labelAngle=0, grid=False)),
-        xOffset=alt.XOffset("Variable:N", sort=variables),
+    # Barras pegadas dentro de cada alternativa: el grupo ocupa todo su espacio y solo hay aire entre alternativas
+    barras = alt.Chart(largo).mark_bar(cornerRadiusTopLeft=2, cornerRadiusTopRight=2).encode(
+        x=alt.X("Alt:N", sort=orden_alt, title=None, axis=alt.Axis(labelAngle=0, grid=False),
+                scale=alt.Scale(paddingInner=0.3, paddingOuter=0.15)),
+        xOffset=alt.XOffset("Variable:N", sort=variables, scale=alt.Scale(paddingInner=0.06)),
         y=alt.Y("y:Q", title="Miles de millones $"),
         color=alt.Color("Variable:N", scale=escala, sort=variables),
         tooltip=[alt.Tooltip("Alternativa:N"), alt.Tooltip("Variable:N"), alt.Tooltip("texto:N", title="Valor")],
